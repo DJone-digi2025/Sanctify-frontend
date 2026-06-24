@@ -52,7 +52,6 @@ import { useAuth } from '../contexts/AuthContext';
 import { NAVIGATION_STRUCTURE } from '../constants/navigation';
 import type { NavigationItem, NavigationSubItem } from '../constants/navigation';
 import { ROUTES } from '../constants/routes';
-import logoImg from '../assets/logo.jpg';
 
 const drawerWidth = 260;
 const collapsedDrawerWidth = 76;
@@ -160,16 +159,21 @@ export const DashboardLayout: React.FC = () => {
         {isMobile || desktopOpen ? (
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
             <Box
-              component="img"
-              src={logoImg}
-              alt="Sanctify Logo"
               sx={{
                 width: 32,
                 height: 32,
                 borderRadius: '8px',
-                objectFit: 'cover',
+                bgcolor: 'primary.main',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                color: 'white',
+                fontWeight: 800,
+                fontSize: '1.1rem',
               }}
-            />
+            >
+              S
+            </Box>
             <Box>
               <Typography variant="h6" color="text.primary" sx={{ fontWeight: 800, letterSpacing: '0.2px', lineHeight: 1.2 }}>
                 Sanctify
@@ -181,16 +185,21 @@ export const DashboardLayout: React.FC = () => {
           </Box>
         ) : (
           <Box
-            component="img"
-            src={logoImg}
-            alt="Sanctify Logo"
             sx={{
               width: 36,
               height: 36,
               borderRadius: '8px',
-              objectFit: 'cover',
+              bgcolor: 'primary.main',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              color: 'white',
+              fontWeight: 800,
+              fontSize: '1.2rem',
             }}
-          />
+          >
+            S
+          </Box>
         )}
       </Box>
 
@@ -377,13 +386,13 @@ export const DashboardLayout: React.FC = () => {
       >
         <Toolbar sx={{ px: { xs: 2, sm: 4 }, display: 'flex', justifyContent: 'space-between' }}>
           {/* Left section: Drawer Toggle + App branding */}
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
+          <Box sx={{ display: 'flex', alignItems: 'center' }}>
             <IconButton
               color="inherit"
               aria-label="toggle drawer"
               edge="start"
               onClick={handleDrawerToggle}
-              sx={{ mr: 0.5 }}
+              sx={{ mr: 2 }}
             >
               {isMobile ? (
                 <MenuIcon />
@@ -391,20 +400,6 @@ export const DashboardLayout: React.FC = () => {
                 desktopOpen ? <MenuOpenIcon /> : <MenuIcon />
               )}
             </IconButton>
-
-            {(!desktopOpen || isMobile) && (
-              <Box
-                component="img"
-                src={logoImg}
-                alt="Sanctify Logo"
-                sx={{
-                  width: 28,
-                  height: 28,
-                  borderRadius: '6px',
-                  objectFit: 'cover',
-                }}
-              />
-            )}
 
             <Typography
               variant="h6"
