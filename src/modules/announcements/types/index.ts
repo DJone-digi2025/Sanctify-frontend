@@ -1,0 +1,2 @@
+// announcements Types
+export {};

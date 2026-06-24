@@ -1,0 +1,2 @@
+// gallery Types
+export {};

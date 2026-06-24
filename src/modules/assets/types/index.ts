@@ -1,0 +1,2 @@
+// assets Types
+export {};
