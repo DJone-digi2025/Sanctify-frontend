@@ -3,6 +3,7 @@ import { Outlet, Navigate } from 'react-router-dom';
 import { Box, Card, CardContent, Typography, Container } from '@mui/material';
 import { useAuth } from '../contexts/AuthContext';
 import { ROUTES } from '../constants/routes';
+import logoImg from '../assets/logo.jpg';
 
 export const AuthLayout: React.FC = () => {
   const { user } = useAuth();
@@ -26,23 +27,18 @@ export const AuthLayout: React.FC = () => {
       <Container maxWidth="sm">
         <Box sx={{ textAlignment: 'center', mb: 4, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
           <Box
+            component="img"
+            src={logoImg}
+            alt="Sanctify Logo"
             sx={{
-              width: 50,
-              height: 50,
+              width: 54,
+              height: 54,
               borderRadius: '12px',
-              bgcolor: 'secondary.main',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              color: 'white',
-              fontWeight: 800,
-              fontSize: '1.6rem',
+              objectFit: 'cover',
               mb: 1.5,
               boxShadow: '0 4px 10px rgba(0,0,0,0.15)',
             }}
-          >
-            S
-          </Box>
+          />
           <Typography variant="h4" component="h1" color="white" gutterBottom sx={{ letterSpacing: '1px', fontWeight: 800 }}>
             Sanctify
           </Typography>
